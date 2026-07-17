@@ -48,8 +48,8 @@ data['metadata']['depth_labels'] = {
 }
 
 # Update version number
-data['version'] = '3.1.0'
-data['generated'] = '2026-02-16'
+data['version'] = '3.2.1'
+data['generated'] = '2026-07-16'
 
 # Write updated data
 with open(json_path, 'w') as f:
