@@ -128,8 +128,8 @@ def validate_counts(data):
     glossary_count = len(data.get('glossary', {}))
     
     # Expected counts (approximate)
-    if nav_count < 4000 or nav_count > 4500:
-        errors.append(f"Navigation criteria count suspicious: {nav_count} (expected ~4249)")
+    if nav_count < 7000 or nav_count > 7600:
+        errors.append(f"Navigation criteria count suspicious: {nav_count} (expected ~7324)")
     
     if outcome_count < 2900 or outcome_count > 3300:
         errors.append(f"Outcomes count suspicious: {outcome_count} (expected ~3073)")

@@ -387,6 +387,18 @@ def _has_numbered_sequence(children):
     return False
 
 
+def is_explicit_and_content(content):
+    """Check if the text explicitly demands both or all conditions."""
+    content_lower = content.lower()
+    has_both_or_all = 'both' in content_lower or 'all' in content_lower
+    has_or_both = ('either or both' in content_lower or 
+                   'one or both' in content_lower or 
+                   'either or all' in content_lower or 
+                   'one or all' in content_lower or
+                   'one or more or both' in content_lower)
+    return has_both_or_all and not has_or_both
+
+
 def resolve_positional_logic(nav_list):
     """Replace END and INFER logic markers with concrete OR or AND."""
     # Group by (crit, parent_clause) — these are sibling groups
@@ -423,8 +435,11 @@ def resolve_positional_logic(nav_list):
 
     # Pass 2: resolve INFER and root AND logic markers from children
     for item in nav_list:
-        # Skip non-INFER and non-root items
-        if item['logic'] == 'INFER' or (item['depth'] == 0 and item['logic'] == 'AND'):
+        is_root_and = item['depth'] == 0 and item['logic'] == 'AND'
+        should_keep_and = is_root_and and is_explicit_and_content(item['content'])
+
+        # Skip non-INFER and non-root items, but do not override root ANDs that explicitly require BOTH/ALL
+        if (item['logic'] == 'INFER' or is_root_and) and not should_keep_and:
             # Find this item's children
             child_key = (item['crit'], item['clause'])
             children = children_of.get(child_key, [])

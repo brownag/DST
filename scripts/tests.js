@@ -2143,6 +2143,56 @@ describe('[SUITE] Ultisols (H) OR Logic Fix', () => {
 
 });
 
+describe('HCBC Glossaquic Fragiudults Regression (AND logic requirement)', () => {
+
+  it('HCBC Glossaquic Fragiudults: should require BOTH condition 1 and condition 2', () => {
+    let fs;
+    try {
+      fs = require('fs');
+    } catch (e) {
+      return;
+    }
+
+    if (!fs) return;
+
+    const data = JSON.parse(fs.readFileSync('./data/dst-data.json', 'utf8'));
+    const engine = DSTCore.create(data);
+
+    const hcbc1 = data.navigation.criteria.find(c => c.crit === 'HCBC' && c.clause === 1);
+    const hcbc1a = data.navigation.criteria.find(c => c.crit === 'HCBC' && c.clause === 3); // 1.a
+    const hcbc2 = data.navigation.criteria.find(c => c.crit === 'HCBC' && c.clause === 6);  // 2
+
+    assertDefined(hcbc1, 'HCBC.1 should exist');
+    assertDefined(hcbc1a, 'HCBC.1.a should exist');
+    assertDefined(hcbc2, 'HCBC.2 should exist');
+
+    assertEqual(hcbc1.logic, 'AND', 'HCBC root should have AND logic');
+
+    // Checking only 1a (which satisfies HCBC.1) should NOT satisfy HCBC
+    engine.check(engine.getCriterionId(hcbc1a));
+    assertFalse(
+      engine.isClauseSatisfied(hcbc1),
+      'Condition 1 alone should NOT satisfy HCBC'
+    );
+
+    // Checking only 2 should NOT satisfy HCBC
+    engine.uncheck(engine.getCriterionId(hcbc1a));
+    engine.check(engine.getCriterionId(hcbc2));
+    assertFalse(
+      engine.isClauseSatisfied(hcbc1),
+      'Condition 2 alone should NOT satisfy HCBC'
+    );
+
+    // Checking BOTH 1a and 2 should satisfy HCBC
+    engine.check(engine.getCriterionId(hcbc1a));
+    assertTrue(
+      engine.isClauseSatisfied(hcbc1),
+      'Condition 1 AND 2 together should satisfy HCBC'
+    );
+  });
+
+});
+
 // TEST EXECUTION
 
 function printSummary() {
