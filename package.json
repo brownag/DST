@@ -1,6 +1,6 @@
 {
   "name": "dst-soil-taxonomy",
-  "version": "1.0.0",
+  "version": "3.3.0",
   "description": "Interactive USDA Digital Keys to Soil Taxonomy - offline-first classification system",
   "main": "scripts/dst-core.js",
   "license": "MIT",

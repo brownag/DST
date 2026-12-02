@@ -48,8 +48,8 @@ data['metadata']['depth_labels'] = {
 }
 
 # Update version number
-data['version'] = '3.2.1'
-data['generated'] = '2026-07-16'
+data['version'] = '3.3.0'
+data['generated'] = '2026-12-01'
 
 # Write updated data
 with open(json_path, 'w') as f:
@@ -60,4 +60,4 @@ size_reduction = before_size - after_size
 percentage = round(100 * size_reduction / before_size, 1)
 
 print(f"[OK] Phase 1 complete: {before_size:,} → {after_size:,} bytes (-{percentage}%)")
-print(f"[OK] Criteria: {len(data['tree']['criteria'])}, v3.1.0")
+print(f"[OK] Criteria: {len(data['tree']['criteria'])}, v{data['version']}")

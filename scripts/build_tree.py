@@ -27,7 +27,7 @@ ASSET_FILES = {
     'features': 'assets/2022_KST_EN_featurelist.json',
 }
 OUTPUT_FILE = 'data/keys_optimized.json'
-SCHEMA_VERSION = '3.2.1'
+SCHEMA_VERSION = '3.3.0'
 
 
 def error(msg):

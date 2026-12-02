@@ -2,6 +2,26 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). Versioning: [Semantic Versioning](https://semver.org/).
 
+## [3.3.0] - 2026-12-01
+
+### Added
+- More themes and dynamic taxonomy criteria/hierarchy statistics
+- Data integrity validator (`scripts/validate-data-integrity.js`) for ordering/hierarchy issues
+- `make build` target for the data pipeline
+- AND/OR logic regression tests
+
+### Fixed
+- Missing great group and subgroup parent criteria
+- Visibility of satisfied child criteria
+- Mixed-logic AND/OR satisfaction (e.g. B requires B.1 AND B.2)
+- Numbered-sequence AND logic detection in pipeline (BC Fibrists)
+- Mixed child logic heuristic / "either" (OR) behavior
+- Explicit root AND logic is preserved
+
+### Changed
+- CI runs on Node.js 22 with `package-lock.json`; Dependabot enabled
+- `package.json`, `manifest.json` and `CITATION.cff` versions now match the data schema version (3.3.0)
+
 ## [3.2.0] - 2026-02-20
 
 ### Added

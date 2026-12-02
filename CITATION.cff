@@ -7,8 +7,8 @@ type: software
 authors:
   - name: Andrew G. Brown
 license: MIT
-date-released: 2026-02-16
-version: 3.2.0
+date-released: 2026-12-01
+version: 3.3.0
 keywords:
   - soil-taxonomy
   - soil-classification
@@ -34,6 +34,6 @@ preferred-citation:
   authors:
     - name: Andrew G. Brown
   title: Digital Keys to Soil Taxonomy
-  version: 3.2.0
-  date-released: 2026-02-16
+  version: 3.3.0
+  date-released: 2026-12-01
   license: MIT

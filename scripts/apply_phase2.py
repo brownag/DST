@@ -53,13 +53,13 @@ indices = build_indices(nav_criteria)
 
 # Rebuild data structure
 new_structure = {
-    'version': '3.2.1',
-    'generated': '2026-07-16',
+    'version': '3.3.0',
+    'generated': '2026-12-01',
     'source': 'USDA Keys to Soil Taxonomy (2022)',
     'description': 'Optimized hierarchical criteria with separated navigation and outcomes',
     'metadata': {
         **data.get('metadata', {}),
-        'schema_version': '3.2.1',
+        'schema_version': '3.3.0',
     },
     'navigation': {
         'criteria': nav_criteria,
@@ -80,4 +80,4 @@ size_reduction = before_size - after_size
 percentage = round(100 * size_reduction / before_size, 1)
 
 print(f"[OK] Phase 2 complete: {before_size:,} → {after_size:,} bytes ({percentage:+.1f}%)")
-print(f"[OK] Nav: {len(nav_criteria)} criteria, Outcomes: {len(outcomes)}, v3.2.1")
+print(f"[OK] Nav: {len(nav_criteria)} criteria, Outcomes: {len(outcomes)}, v{new_structure['version']}")
